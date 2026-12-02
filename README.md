@@ -1,4 +1,4 @@
-﻿# postgres_warehouse_project
+# postgres_warehouse_project
 
 dbt models (`foodflow/`) on a Postgres warehouse.
 

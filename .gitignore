@@ -1,4 +1,4 @@
-﻿# environment
+# environment
 .venv/
 .env
 __pycache__/

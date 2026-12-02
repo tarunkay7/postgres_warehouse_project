@@ -1,4 +1,4 @@
-﻿foodflow:
+foodflow:
   target: ci
   outputs:
     ci:

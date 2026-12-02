@@ -1,4 +1,4 @@
-﻿[project]
+[project]
 name = "postgres-warehouse-project"
 version = "0.1.0"
 description = "dbt warehouse project on Postgres"

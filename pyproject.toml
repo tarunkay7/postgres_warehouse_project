@@ -1,11 +1,10 @@
 ﻿[project]
 name = "postgres-warehouse-project"
 version = "0.1.0"
-description = "dbt + Great Expectations warehouse project on Postgres"
+description = "dbt warehouse project on Postgres"
 requires-python = ">=3.13"
 dependencies = [
     "dbt-postgres>=1.11.0",
-    "great-expectations[postgresql]>=1.25.0",
     "psycopg[binary]>=3.3.9",
     "python-dotenv>=1.2.4",
 ]

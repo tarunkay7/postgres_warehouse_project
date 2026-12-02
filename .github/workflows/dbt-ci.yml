@@ -1,0 +1,24 @@
+name: dbt CI
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  dbt:
+    runs-on: [self-hosted, linux, ARM64]
+    env:
+      PGHOST: ${{ secrets.PGHOST }}
+      PGUSER: ${{ secrets.PGUSER }}
+      PGPASSWORD: ${{ secrets.PGPASSWORD }}
+      PGDATABASE: ${{ secrets.PGDATABASE }}
+      DBT_PROFILES_DIR: ci
+    defaults:
+      run:
+        working-directory: foodflow
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
+      - run: uv sync --project ..
+      - run: uv run --project .. dbt deps
+      - run: uv run --project .. dbt build

@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: "Cleaned and standardised order-level data."
+
+    columns:
+      - name: order_id
+        description: "Unique identifier for each order."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: user_id
+        description: "Customer who placed the order."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: source('foodflow', 'users')
+                field: id
+
+      - name: restaurant_id
+        description: "Restaurant fulfilling the order."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: source('foodflow', 'restaurants')
+                field: id
+
+      - name: address_id
+        description: "Delivery address associated with the order."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: source('foodflow', 'addresses')
+                field: id
+
+
+  - name: stg_order_items
+    description: "Cleaned order line-item data with calculated gross item amounts."
+
+    columns:
+      - name: order_item_id
+        description: "Unique identifier for each order line item."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        description: "Order associated with this line item."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+
+      - name: menu_item_id
+        description: "Menu item purchased."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: source('foodflow', 'menu_items')
+                field: id
+
+      - name: quantity
+        data_tests:
+          - not_null

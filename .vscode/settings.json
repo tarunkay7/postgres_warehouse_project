@@ -1,0 +1,14 @@
+{
+    "sqltools.connections": [
+        {
+            "ssh": "Disabled",
+            "previewLimit": 50,
+            "server": "100.92.70.50",
+            "port": 5432,
+            "driver": "PostgreSQL",
+            "name": "foodflow-database",
+            "username": "foodflow_dbt",
+            "database": "foodflow"
+        }
+    ]
+}

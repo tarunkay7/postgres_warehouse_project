@@ -1,0 +1,19 @@
+
+version: 2
+
+sources:
+  - name: foodflow
+    schema: raw
+    description: "Raw food delivery data ingested from Parquet files."
+
+    tables:
+      - name: orders
+      - name: order_items
+      - name: users
+      - name: restaurants
+      - name: addresses
+      - name: deliveries
+      - name: menu_items
+      - name: reviews
+      - name: couriers
+      - name: payouts

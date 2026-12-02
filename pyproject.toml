@@ -1,10 +1,7 @@
-[project]
+﻿[project]
 name = "postgres-warehouse-project"
 version = "0.1.0"
-description = "Add your description here"
-authors = [
-    { name = "Tarun", email = "tarunmenon383@gmail.com" }
-]
+description = "dbt + Great Expectations warehouse project on Postgres"
 requires-python = ">=3.13"
 dependencies = [
     "dbt-postgres>=1.11.0",
@@ -12,10 +9,3 @@ dependencies = [
     "psycopg[binary]>=3.3.9",
     "python-dotenv>=1.2.4",
 ]
-
-[project.scripts]
-postgres-warehouse-project = "postgres_warehouse_project:main"
-
-[build-system]
-requires = ["uv_build>=0.13.7,<0.14.0"]
-build-backend = "uv_build"

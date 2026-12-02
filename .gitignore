@@ -1,4 +1,13 @@
-.idea/
-logs/
+﻿# environment
 .venv/
 .env
+__pycache__/
+
+# editors
+.idea/
+.vscode/
+
+# dbt
+target/
+dbt_packages/
+logs/

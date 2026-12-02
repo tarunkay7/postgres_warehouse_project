@@ -1,6 +1,9 @@
-{% macro generate_schema_name(custom_schema_name, node) -%}
+﻿{% macro generate_schema_name(custom_schema_name, node) -%}
+    {#- CI builds go to ci_<schema> so they can never overwrite real staging/analytics -#}
     {%- if custom_schema_name is none -%}
         {{ target.schema }}
+    {%- elif target.name == 'ci' -%}
+        ci_{{ custom_schema_name | trim }}
     {%- else -%}
         {{ custom_schema_name | trim }}
     {%- endif -%}
